@@ -1,0 +1,284 @@
+Microsoft Windows [Version 10.0.26100.7623]
+(c) Microsoft Corporation. All rights reserved.
+
+D:\ML_Project\CropDiseasePredictorProject>code .
+
+D:\ML_Project\CropDiseasePredictorProject>cropenv\Scripts\activate
+
+(cropenv) D:\ML_Project\CropDiseasePredictorProject>python CropDiseaseModel.py
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1777621005.414379     412 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1777621015.527499     412 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+
+============================================================
+   CROP DISEASE PREDICTOR — 38 CLASS PLANTVILLAGE
+============================================================
+   Classes  : 38
+   IMG Size : 224x224
+   Batch    : 16
+   Mode     : CPU Optimized
+   Time     : 2026-05-01 10:37:05
+============================================================
+
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+⚠️  No GPU — training on CPU
+⚠️  Estimated time: 5–7 hours — consider running overnight
+
+📂 Loading dataset...
+Found 54305 files belonging to 38 classes.
+Using 43444 files for training.
+I0000 00:00:1777621026.352570     412 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+Found 54305 files belonging to 38 classes.
+Using 10861 files for validation.
+✅ Class order verified — 38 classes
+✅ ~Train images : 43,456
+✅ Val batches   : 339
+✅ Test batches  : 340
+
+⚖️  Computing class weights...
+✅ Top 5 highest weighted classes:
+   [02] Apple___Cedar_apple_rust                                → weight: 4.000
+   [17] Peach___healthy                                         → weight: 4.000
+   [21] Potato___healthy                                        → weight: 4.000
+   [23] Raspberry___healthy                                     → weight: 3.875
+   [36] Tomato___Tomato_mosaic_virus                            → weight: 3.786
+
+🏗️  Building EfficientNetV2S model...
+✅ Model ready — 21,135,494 total parameters
+
+=======================================================
+📌 STAGE 1: Training classifier head (base frozen)
+=======================================================
+⏳ Stage 1 starting — this will take a few hours on CPU...
+   You can safely leave this running overnight.
+
+Epoch 1/10
+I0000 00:00:1777621130.069502   19868 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 338 of 500
+I0000 00:00:1777621140.521006   19868 shuffle_dataset_op.cc:483] Shuffle buffer filled.
+   1/2716 ━━━━━━━━━━━━━━━━━━━━ 27:48:43 37s/step - accuracy: 0.0000e+00 - loss: 6.0838 - top3_acc: 0.0000e+00 - top5_acc   2/2716 ━━━━━━━━━━━━━━━━━━━━ 1:43:18 2s/step - accuracy: 0.0312 - loss: 6.2350 - top3_acc: 0.0469 - top5_acc: 0.0625   449/2716 ━━━━━━━━━━━━━━━━━━━━ 40:00 1s/step - accuracy:2716/2716 ━━━━━━━━━━━━━━━━━━━━ 0s 927ms/step - accuracy: 0.6152 - loss: 2.5388 - top3_acc: 0.8127 - top5_acc: 0.8789
+Epoch 1: val_accuracy improved from None to 0.89030, saving model to saved_models\stage1_best.keras
+
+Epoch 1: finished saving model to saved_models\stage1_best.keras
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 2829s 1s/step - accuracy: 0.7133 - loss: 2.0931 - top3_acc: 0.8951 - top5_acc: 0.9428 - val_accuracy: 0.8903 - val_loss: 1.3754 - val_top3_acc: 0.9830 - val_top5_acc: 0.9945 - learning_rate: 0.0010
+Epoch 2/10
+I0000 00:00:1777623944.282112    6312 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 170 of 500
+I0000 00:00:1777623954.286640    6312 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 336 of 500
+I0000 00:00:1777623964.224579    6312 shuffle_dataset_op.cc:483] Shuffle buffer filled.
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 0s 787ms/step - accuracy: 0.7870 - loss: 1.6888 - top3_acc: 0.9428 - top5_acc: 0.9739
+Epoch 2: val_accuracy improved from 0.89030 to 0.92275, saving model to saved_models\stage1_best.keras
+
+Epoch 2: finished saving model to saved_models\stage1_best.keras
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 2421s 880ms/step - accuracy: 0.7933 - loss: 1.6385 - top3_acc: 0.9463 - top5_acc: 0.9764 - val_accuracy: 0.9228 - val_loss: 1.1695 - val_top3_acc: 0.9862 - val_top5_acc: 0.9963 - learning_rate: 0.0010
+Epoch 3/10
+I0000 00:00:1777626365.513183   14776 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 181 of 500
+I0000 00:00:1777626375.756197   14776 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 369 of 500
+I0000 00:00:1777626383.081265   14776 shuffle_dataset_op.cc:483] Shuffle buffer filled.
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 0s 938ms/step - accuracy: 0.7998 - loss: 1.5627 - top3_acc: 0.9489 - top5_acc: 0.9786
+Epoch 3: val_accuracy did not improve from 0.92275
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 2834s 1s/step - accuracy: 0.8016 - loss: 1.5431 - top3_acc: 0.9492 - top5_acc: 0.9792 - val_accuracy: 0.9056 - val_loss: 1.1892 - val_top3_acc: 0.9856 - val_top5_acc: 0.9961 - learning_rate: 0.0010
+Epoch 4/10
+I0000 00:00:1777629207.877860    9380 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 209 of 500
+I0000 00:00:1777629217.878762    9380 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 384 of 500
+I0000 00:00:1777629224.623744    9380 shuffle_dataset_op.cc:483] Shuffle buffer filled.
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 0s 789ms/step - accuracy: 0.8020 - loss: 1.5303 - top3_acc: 0.9511 - top5_acc: 0.9796
+Epoch 4: val_accuracy did not improve from 0.92275
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 2431s 882ms/step - accuracy: 0.8019 - loss: 1.5245 - top3_acc: 0.9515 - top5_acc: 0.9798 - val_accuracy: 0.8916 - val_loss: 1.2308 - val_top3_acc: 0.9827 - val_top5_acc: 0.9935 - learning_rate: 0.0010
+Epoch 5/10
+I0000 00:00:1777631630.843116   17540 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 170 of 500
+I0000 00:00:1777631640.852368   17540 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 357 of 500
+I0000 00:00:1777631648.960224   17540 shuffle_dataset_op.cc:483] Shuffle buffer filled.
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 0s 797ms/step - accuracy: 0.8131 - loss: 1.4754 - top3_acc: 0.9518 - top5_acc: 0.9787
+Epoch 5: val_accuracy did not improve from 0.92275
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 2443s 889ms/step - accuracy: 0.8104 - loss: 1.4754 - top3_acc: 0.9525 - top5_acc: 0.9788 - val_accuracy: 0.9102 - val_loss: 1.1443 - val_top3_acc: 0.9860 - val_top5_acc: 0.9945 - learning_rate: 0.0010
+Epoch 6/10
+I0000 00:00:1777634073.639016    5976 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 172 of 500
+I0000 00:00:1777634083.643005    5976 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 349 of 500
+I0000 00:00:1777634092.333161    5976 shuffle_dataset_op.cc:483] Shuffle buffer filled.
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 0s 788ms/step - accuracy: 0.8124 - loss: 1.4257 - top3_acc: 0.9521 - top5_acc: 0.9808
+Epoch 6: val_accuracy improved from 0.92275 to 0.92607, saving model to saved_models\stage1_best.keras
+
+Epoch 6: finished saving model to saved_models\stage1_best.keras
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 2425s 882ms/step - accuracy: 0.8107 - loss: 1.4300 - top3_acc: 0.9532 - top5_acc: 0.9805 - val_accuracy: 0.9261 - val_loss: 1.0582 - val_top3_acc: 0.9893 - val_top5_acc: 0.9967 - learning_rate: 0.0010
+Epoch 7/10
+I0000 00:00:1777636498.233111    6532 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 164 of 500
+I0000 00:00:1777636508.242439    6532 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 332 of 500
+I0000 00:00:1777636518.216322    6532 shuffle_dataset_op.cc:483] Shuffle buffer filled.
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 0s 800ms/step - accuracy: 0.8127 - loss: 1.3792 - top3_acc: 0.9541 - top5_acc: 0.9814
+Epoch 7: val_accuracy did not improve from 0.92607
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 2469s 898ms/step - accuracy: 0.8119 - loss: 1.3797 - top3_acc: 0.9539 - top5_acc: 0.9816 - val_accuracy: 0.9174 - val_loss: 1.0642 - val_top3_acc: 0.9882 - val_top5_acc: 0.9965 - learning_rate: 0.0010
+Epoch 8/10
+I0000 00:00:1777638967.863691    4436 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 174 of 500
+I0000 00:00:1777638985.998142    4436 shuffle_dataset_op.cc:483] Shuffle buffer filled.
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 0s 796ms/step - accuracy: 0.8130 - loss: 1.3598 - top3_acc: 0.9552 - top5_acc: 0.9827
+Epoch 8: val_accuracy improved from 0.92607 to 0.92699, saving model to saved_models\stage1_best.keras
+
+Epoch 8: finished saving model to saved_models\stage1_best.keras
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 2448s 891ms/step - accuracy: 0.8169 - loss: 1.3345 - top3_acc: 0.9571 - top5_acc: 0.9829 - val_accuracy: 0.9270 - val_loss: 0.9918 - val_top3_acc: 0.9888 - val_top5_acc: 0.9959 - learning_rate: 0.0010
+Epoch 9/10
+I0000 00:00:1777641415.623272    3192 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 176 of 500
+I0000 00:00:1777641433.786100    3192 shuffle_dataset_op.cc:483] Shuffle buffer filled.
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 0s 816ms/step - accuracy: 0.8154 - loss: 1.3301 - top3_acc: 0.9539 - top5_acc: 0.9810
+Epoch 9: val_accuracy did not improve from 0.92699
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 2502s 910ms/step - accuracy: 0.8155 - loss: 1.3146 - top3_acc: 0.9555 - top5_acc: 0.9822 - val_accuracy: 0.9135 - val_loss: 0.9919 - val_top3_acc: 0.9897 - val_top5_acc: 0.9969 - learning_rate: 0.0010
+Epoch 10/10
+I0000 00:00:1777643917.109257    1824 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 173 of 500
+I0000 00:00:1777643927.110216    1824 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 347 of 500
+I0000 00:00:1777643935.630289    1824 shuffle_dataset_op.cc:483] Shuffle buffer filled.
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 0s 784ms/step - accuracy: 0.8181 - loss: 1.2836 - top3_acc: 0.9573 - top5_acc: 0.9812
+Epoch 10: val_accuracy improved from 0.92699 to 0.93344, saving model to saved_models\stage1_best.keras
+
+Epoch 10: finished saving model to saved_models\stage1_best.keras
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 2414s 878ms/step - accuracy: 0.8191 - loss: 1.2675 - top3_acc: 0.9577 - top5_acc: 0.9823 - val_accuracy: 0.9334 - val_loss: 0.8933 - val_top3_acc: 0.9891 - val_top5_acc: 0.9959 - learning_rate: 0.0010
+Restoring model weights from the end of the best epoch: 10.
+
+✅ Stage 1 Complete!
+✅ Best Val Accuracy : 93.34%
+✅ Time              : 2026-05-01 17:38:41
+
+=======================================================
+📌 STAGE 2: Fine-tuning top 100 layers
+=======================================================
+✅ Trainable base layers: 100 / 513
+⏳ Stage 2 starting — fine-tuning in progress...
+
+Epoch 1/15
+I0000 00:00:1777646355.441185   22836 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 170 of 500
+I0000 00:00:1777646374.258826   22836 shuffle_dataset_op.cc:483] Shuffle buffer filled.
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 0s 1s/step - accuracy: 0.8440 - loss: 1.1427 - top3_acc: 0.9643 - top5_acc: 0.9854
+Epoch 1: val_accuracy improved from None to 0.96497, saving model to saved_models\stage2_best.keras
+
+Epoch 1: finished saving model to saved_models\stage2_best.keras
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 3298s 1s/step - accuracy: 0.8730 - loss: 1.0267 - top3_acc: 0.9751 - top5_acc: 0.9901 - val_accuracy: 0.9650 - val_loss: 0.7213 - val_top3_acc: 0.9954 - val_top5_acc: 0.9983 - learning_rate: 5.0000e-05
+Epoch 2/15
+I0000 00:00:1777649630.493300    6132 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 187 of 500
+I0000 00:00:1777649640.596967    6132 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 363 of 500
+I0000 00:00:1777649648.191911    6132 shuffle_dataset_op.cc:483] Shuffle buffer filled.
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 0s 1s/step - accuracy: 0.9166 - loss: 0.8296 - top3_acc: 0.9871 - top5_acc: 0.9959
+Epoch 2: val_accuracy improved from 0.96497 to 0.97290, saving model to saved_models\stage2_best.keras
+
+Epoch 2: finished saving model to saved_models\stage2_best.keras
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 3284s 1s/step - accuracy: 0.9215 - loss: 0.7983 - top3_acc: 0.9884 - top5_acc: 0.9962 - val_accuracy: 0.9729 - val_loss: 0.6120 - val_top3_acc: 0.9972 - val_top5_acc: 0.9993 - learning_rate: 5.0000e-05
+Epoch 3/15
+I0000 00:00:1777652952.764110    9624 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 243 of 500
+I0000 00:00:1777652962.822329    9624 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 469 of 500
+I0000 00:00:1777652964.003304    9624 shuffle_dataset_op.cc:483] Shuffle buffer filled.
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 0s 1s/step - accuracy: 0.9340 - loss: 0.6969 - top3_acc: 0.9907 - top5_acc: 0.9970
+Epoch 3: val_accuracy improved from 0.97290 to 0.98064, saving model to saved_models\stage2_best.keras
+
+Epoch 3: finished saving model to saved_models\stage2_best.keras
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 3287s 1s/step - accuracy: 0.9388 - loss: 0.6664 - top3_acc: 0.9921 - top5_acc: 0.9975 - val_accuracy: 0.9806 - val_loss: 0.5149 - val_top3_acc: 0.9982 - val_top5_acc: 0.9998 - learning_rate: 5.0000e-05
+Epoch 4/15
+I0000 00:00:1777656200.782862    4912 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 172 of 500
+I0000 00:00:1777656218.405732    4912 shuffle_dataset_op.cc:483] Shuffle buffer filled.
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 0s 1s/step - accuracy: 0.9485 - loss: 0.5806 - top3_acc: 0.9943 - top5_acc: 0.9982
+Epoch 4: val_accuracy improved from 0.98064 to 0.98230, saving model to saved_models\stage2_best.keras
+
+Epoch 4: finished saving model to saved_models\stage2_best.keras
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 3318s 1s/step - accuracy: 0.9497 - loss: 0.5609 - top3_acc: 0.9950 - top5_acc: 0.9983 - val_accuracy: 0.9823 - val_loss: 0.4403 - val_top3_acc: 0.9985 - val_top5_acc: 0.9998 - learning_rate: 5.0000e-05
+Epoch 5/15
+I0000 00:00:1777659518.509283    8592 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 173 of 500
+I0000 00:00:1777659536.804626    8592 shuffle_dataset_op.cc:483] Shuffle buffer filled.
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 0s 1s/step - accuracy: 0.9566 - loss: 0.4967 - top3_acc: 0.9954 - top5_acc: 0.9985
+Epoch 5: val_accuracy improved from 0.98230 to 0.98875, saving model to saved_models\stage2_best.keras
+
+Epoch 5: finished saving model to saved_models\stage2_best.keras
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 3409s 1s/step - accuracy: 0.9566 - loss: 0.4838 - top3_acc: 0.9959 - top5_acc: 0.9988 - val_accuracy: 0.9888 - val_loss: 0.3682 - val_top3_acc: 0.9993 - val_top5_acc: 0.9998 - learning_rate: 5.0000e-05
+Epoch 6/15
+I0000 00:00:1777662927.532506   20420 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 164 of 500
+I0000 00:00:1777662947.436726   20420 shuffle_dataset_op.cc:483] Shuffle buffer filled.
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 0s 1s/step - accuracy: 0.9633 - loss: 0.4221 - top3_acc: 0.9974 - top5_acc: 0.9992
+Epoch 6: val_accuracy improved from 0.98875 to 0.98894, saving model to saved_models\stage2_best.keras
+
+Epoch 6: finished saving model to saved_models\stage2_best.keras
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 3497s 1s/step - accuracy: 0.9643 - loss: 0.4096 - top3_acc: 0.9975 - top5_acc: 0.9992 - val_accuracy: 0.9889 - val_loss: 0.3209 - val_top3_acc: 0.9989 - val_top5_acc: 0.9996 - learning_rate: 5.0000e-05
+Epoch 7/15
+I0000 00:00:1777666424.644462    8128 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 159 of 500
+I0000 00:00:1777666444.684914    8128 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 485 of 500
+I0000 00:00:1777666445.589333    8128 shuffle_dataset_op.cc:483] Shuffle buffer filled.
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 0s 1s/step - accuracy: 0.9662 - loss: 0.3715 - top3_acc: 0.9972 - top5_acc: 0.9991
+Epoch 7: val_accuracy improved from 0.98894 to 0.99041, saving model to saved_models\stage2_best.keras
+
+Epoch 7: finished saving model to saved_models\stage2_best.keras
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 3059s 1s/step - accuracy: 0.9670 - loss: 0.3581 - top3_acc: 0.9972 - top5_acc: 0.9991 - val_accuracy: 0.9904 - val_loss: 0.2741 - val_top3_acc: 0.9991 - val_top5_acc: 0.9998 - learning_rate: 5.0000e-05
+Epoch 8/15
+I0000 00:00:1777669483.336933   14856 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 194 of 500
+I0000 00:00:1777669493.374939   14856 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 391 of 500
+I0000 00:00:1777669498.943836   14856 shuffle_dataset_op.cc:483] Shuffle buffer filled.
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 0s 1s/step - accuracy: 0.9709 - loss: 0.3173 - top3_acc: 0.9980 - top5_acc: 0.9992
+Epoch 8: val_accuracy improved from 0.99041 to 0.99115, saving model to saved_models\stage2_best.keras
+
+Epoch 8: finished saving model to saved_models\stage2_best.keras
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 3047s 1s/step - accuracy: 0.9702 - loss: 0.3097 - top3_acc: 0.9979 - top5_acc: 0.9994 - val_accuracy: 0.9912 - val_loss: 0.2378 - val_top3_acc: 0.9998 - val_top5_acc: 0.9998 - learning_rate: 5.0000e-05
+Epoch 9/15
+I0000 00:00:1777672530.319660   10740 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 190 of 500
+I0000 00:00:1777672545.895982   10740 shuffle_dataset_op.cc:483] Shuffle buffer filled.
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 0s 1s/step - accuracy: 0.9749 - loss: 0.2765 - top3_acc: 0.9981 - top5_acc: 0.9996
+Epoch 9: val_accuracy improved from 0.99115 to 0.99281, saving model to saved_models\stage2_best.keras
+
+Epoch 9: finished saving model to saved_models\stage2_best.keras
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 3115s 1s/step - accuracy: 0.9746 - loss: 0.2693 - top3_acc: 0.9983 - top5_acc: 0.9996 - val_accuracy: 0.9928 - val_loss: 0.2061 - val_top3_acc: 0.9998 - val_top5_acc: 0.9998 - learning_rate: 5.0000e-05
+Epoch 10/15
+I0000 00:00:1777675644.968557   23536 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 198 of 500
+I0000 00:00:1777675654.992877   23536 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 400 of 500
+I0000 00:00:1777675660.015634   23536 shuffle_dataset_op.cc:483] Shuffle buffer filled.
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 0s 1s/step - accuracy: 0.9755 - loss: 0.2489 - top3_acc: 0.9982 - top5_acc: 0.9995
+Epoch 10: val_accuracy improved from 0.99281 to 0.99299, saving model to saved_models\stage2_best.keras
+
+Epoch 10: finished saving model to saved_models\stage2_best.keras
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 3091s 1s/step - accuracy: 0.9761 - loss: 0.2415 - top3_acc: 0.9983 - top5_acc: 0.9996 - val_accuracy: 0.9930 - val_loss: 0.1848 - val_top3_acc: 0.9998 - val_top5_acc: 0.9998 - learning_rate: 5.0000e-05
+Epoch 11/15
+I0000 00:00:1777678735.569464    6164 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 169 of 500
+I0000 00:00:1777678745.680063    6164 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 339 of 500
+I0000 00:00:1777678755.362909    6164 shuffle_dataset_op.cc:483] Shuffle buffer filled.
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 0s 1s/step - accuracy: 0.9790 - loss: 0.2162 - top3_acc: 0.9987 - top5_acc: 0.9998
+Epoch 11: val_accuracy improved from 0.99299 to 0.99447, saving model to saved_models\stage2_best.keras
+
+Epoch 11: finished saving model to saved_models\stage2_best.keras
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 3092s 1s/step - accuracy: 0.9788 - loss: 0.2125 - top3_acc: 0.9983 - top5_acc: 0.9997 - val_accuracy: 0.9945 - val_loss: 0.1601 - val_top3_acc: 0.9998 - val_top5_acc: 0.9998 - learning_rate: 5.0000e-05
+Epoch 12/15
+I0000 00:00:1777681827.994318    5960 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 170 of 500
+I0000 00:00:1777681838.036323    5960 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 344 of 500
+I0000 00:00:1777681846.688459    5960 shuffle_dataset_op.cc:483] Shuffle buffer filled.
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 0s 1s/step - accuracy: 0.9810 - loss: 0.1928 - top3_acc: 0.9991 - top5_acc: 0.9997
+Epoch 12: val_accuracy did not improve from 0.99447
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 3102s 1s/step - accuracy: 0.9805 - loss: 0.1900 - top3_acc: 0.9988 - top5_acc: 0.9996 - val_accuracy: 0.9928 - val_loss: 0.1473 - val_top3_acc: 0.9996 - val_top5_acc: 0.9998 - learning_rate: 5.0000e-05
+Epoch 13/15
+I0000 00:00:1777684930.327706   22428 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 165 of 500
+I0000 00:00:1777684940.458295   22428 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 337 of 500
+I0000 00:00:1777684949.669325   22428 shuffle_dataset_op.cc:483] Shuffle buffer filled.
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 0s 1s/step - accuracy: 0.9815 - loss: 0.1771 - top3_acc: 0.9991 - top5_acc: 0.9999
+Epoch 13: val_accuracy did not improve from 0.99447
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 3083s 1s/step - accuracy: 0.9813 - loss: 0.1735 - top3_acc: 0.9990 - top5_acc: 0.9998 - val_accuracy: 0.9930 - val_loss: 0.1337 - val_top3_acc: 0.9998 - val_top5_acc: 0.9998 - learning_rate: 5.0000e-05
+Epoch 14/15
+I0000 00:00:1777688013.138427    6240 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 171 of 500
+I0000 00:00:1777688031.993987    6240 shuffle_dataset_op.cc:483] Shuffle buffer filled.
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 0s 1s/step - accuracy: 0.9824 - loss: 0.1621 - top3_acc: 0.9987 - top5_acc: 0.9997
+Epoch 14: val_accuracy did not improve from 0.99447
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 3039s 1s/step - accuracy: 0.9824 - loss: 0.1597 - top3_acc: 0.9988 - top5_acc: 0.9998 - val_accuracy: 0.9939 - val_loss: 0.1217 - val_top3_acc: 0.9994 - val_top5_acc: 0.9996 - learning_rate: 5.0000e-05
+Epoch 15/15
+I0000 00:00:1777691052.298924    7144 shuffle_dataset_op.cc:453] ShuffleDatasetV3:17: Filling up shuffle buffer (this may take a while): 198 of 500
+I0000 00:00:1777691067.441982    7144 shuffle_dataset_op.cc:483] Shuffle buffer filled.
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 0s 1s/step - accuracy: 0.9833 - loss: 0.1447 - top3_acc: 0.9992 - top5_acc: 0.9997
+Epoch 15: val_accuracy did not improve from 0.99447
+2716/2716 ━━━━━━━━━━━━━━━━━━━━ 3055s 1s/step - accuracy: 0.9838 - loss: 0.1424 - top3_acc: 0.9992 - top5_acc: 0.9997 - val_accuracy: 0.9945 - val_loss: 0.1079 - val_top3_acc: 0.9998 - val_top5_acc: 0.9998 - learning_rate: 5.0000e-05
+Restoring model weights from the end of the best epoch: 11.
+
+✅ Stage 2 Complete!
+✅ Best Val Accuracy : 99.45%
+✅ Time              : 2026-05-02 06:54:57
+
+📊 Final evaluation on unseen test set...
+340/340 ━━━━━━━━━━━━━━━━━━━━ 252s 734ms/step - accuracy: 0.9914 - loss: 0.1629 - top3_acc: 0.9998 - top5_acc: 1.0000
+
+=============================================
+  Test Accuracy     : 99.14%
+  Test Top-3 Acc    : 99.98%
+  Test Top-5 Acc    : 100.00%
+  Test Loss         : 0.1629
+=============================================
+
+💾 Saving model and metadata...
+✅ Model saved    → saved_models\crop_disease_model_final.keras
+✅ Metadata saved → saved_models\model_metadata.json
